@@ -1,0 +1,17 @@
+{
+  "users": {
+    "standard": {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    }
+  },
+  "products": {
+    "product1": "Sauce Labs Backpack",
+    "product2": "Sauce Labs Bike Light"
+  },
+  "checkout": {
+    "firstName": "John",
+    "lastName": "Doe",
+    "zipCode": "12345"
+  }
+}

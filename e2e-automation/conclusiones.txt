@@ -1,0 +1,37 @@
+E2E SauceDemo
+
+Hallazgos
+
+- SauceDemo es bastante estable para automatización. Los elementos usan
+  atributos data-test (ej: data-test="username") lo cual hace que los
+  selectores sean confiables y no se rompan fácilmente.
+
+- No fue necesario usar waits explícitos. Cypress reintenta automáticamente
+  las aserciones, lo que evita tests flaky por temas de timing.
+
+- El flujo de compra es lineal y predecible: Login > Catálogo > Carrito >
+  Info > Resumen > Confirmación. Cada paso tiene su propia URL, lo que
+  ayuda a verificar la navegación.
+
+- La confirmación final dice "Thank you for your order!" en un elemento
+  con clase .complete-header.
+
+Conclusiones
+
+- Cypress + Cucumber funciona bien para este tipo de flujos. Los feature
+  files en Gherkin hacen que los tests sean legibles sin necesidad de ver
+  el código.
+
+- El patrón Page Object ayuda a mantener todo organizado. Si cambia un
+  selector, solo hay que tocarlo en un lugar.
+
+- Los steps son reutilizables. Se pueden armar nuevos escenarios (ej:
+  compra con otros productos) sin reescribir la lógica.
+
+Posibles mejoras
+
+- Agregar escenarios negativos (login fallido, checkout con campos vacíos)
+
+- Usar Scenario Outline con Examples para probar con distintos datos
+
+- Integrar en CI/CD con GitHub Actions

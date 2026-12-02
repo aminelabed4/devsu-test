@@ -1,0 +1,34 @@
+{
+  "newPet": {
+    "id": 999001,
+    "name": "Firulais",
+    "category": {
+      "id": 1,
+      "name": "Dogs"
+    },
+    "photoUrls": ["https://example.com/photo.jpg"],
+    "tags": [
+      {
+        "id": 1,
+        "name": "test-automation"
+      }
+    ],
+    "status": "available"
+  },
+  "updatedPet": {
+    "id": 999001,
+    "name": "Firulais Updated",
+    "category": {
+      "id": 1,
+      "name": "Dogs"
+    },
+    "photoUrls": ["https://example.com/photo.jpg"],
+    "tags": [
+      {
+        "id": 1,
+        "name": "test-automation"
+      }
+    ],
+    "status": "sold"
+  }
+}

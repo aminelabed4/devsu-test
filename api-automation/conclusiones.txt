@@ -1,0 +1,47 @@
+API PetStore
+
+Hallazgos
+
+- La API tiene buena documentación en Swagger, lo que facilitó identificar
+  los endpoints, parámetros y respuestas esperadas.
+
+- Entradas y salidas por endpoint:
+
+  POST /pet -> Body JSON con id, name, category, photoUrls, tags, status
+               Respuesta: 200 con el objeto creado
+
+  GET /pet/{id} -> Path param con el ID
+                   Respuesta: 200 con los datos de la mascota
+
+  PUT /pet -> Body JSON con los campos actualizados
+              Respuesta: 200 con el objeto actualizado
+
+  GET /pet/findByStatus?status=sold -> Query param con el status
+                                       Respuesta: 200 con array de mascotas
+
+- Como la API es pública y compartida, usé un ID alto (999001) para evitar
+  choques con otros usuarios que puedan estar testeando al mismo tiempo.
+
+- Los headers Content-Type y Accept tienen que ser application/json, si no
+  la API puede devolver XML en vez de JSON.
+
+Conclusiones
+
+- cy.request() de Cypress funciona bastante bien para API testing. No
+  necesita un browser real, es rápido y las aserciones son claras.
+
+- Escribir los tests con Cucumber hace que quede documentado qué se
+  prueba en cada paso, sin tener que leer el código.
+
+- El flujo CRUD completo (crear, leer, actualizar, buscar) es una buena
+  forma de validar que la API mantiene la consistencia de datos.
+
+Posibles mejoras
+
+- Agregar cleanup con DELETE /pet/{id} al final
+
+- Escenarios negativos (pet que no existe, datos inválidos)
+
+- Validar JSON schema de las respuestas
+
+- Data-driven con Scenario Outline + Examples
